@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maison Ambre - Restaurant gastronomique</title>
-  <meta name="description" content="Maison Ambre, restaurant gastronomique face à la mer. Menus dégustation, produits de la marée et des maraîchers, accords mets et vins." />
+  <title>Velora - Restaurant gastronomique</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="description" content="Velora, restaurant gastronomique face à la mer. Menus dégustation, produits de la marée et des maraîchers, accords mets et vins." />
 
   <!-- Polices -->
   <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/304a6edcec9f8858eeaafc2ac18243f4?family=Askan+Light" />
@@ -29,8 +30,15 @@
       <nav class="flex items-center justify-between">
         <div class="flex items-center bg-black/20 backdrop-blur-md rounded-2xl border border-white/10 px-4 py-2.5 sm:px-6 sm:py-4">
           <a href="#accueil" class="flex items-center gap-3">
-            <span class="flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-gold/60 font-askan text-gold text-sm sm:text-base">A</span>
-            <span class="font-askan text-white text-base sm:text-xl tracking-wide">Maison Ambre</span>
+            <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" class="w-8 h-8 sm:w-10 sm:h-10 shrink-0">
+  <circle cx="50" cy="50" r="47" stroke="#c9a96e" stroke-width="1.4"/>
+  <circle cx="50" cy="50" r="42.5" stroke="#c9a96e" stroke-width="0.6" opacity="0.6"/>
+  <path d="M50 14.5 L52.2 20 L50 25.5 L47.8 20 Z" fill="#c9a96e"/>
+  <path d="M30.5 31 H39.5 L52.6 67.6 L50 74 Z" fill="#c9a96e"/>
+  <path d="M69.6 31 L50 74" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M26.5 31 H43.5 M63.5 31 H75" stroke="#c9a96e" stroke-width="1.3" stroke-linecap="round"/>
+</svg>
+            <span class="font-askan text-white text-base sm:text-xl tracking-[0.32em] pl-[0.32em]">VELORA</span>
           </a>
           <button id="menu-toggle" class="ml-4 sm:ml-32 md:ml-64 lg:ml-96 text-white" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-panel">
             <svg id="icon-menu" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
@@ -102,7 +110,7 @@
         <p class="eyebrow">La Maison</p>
         <h2 class="title">Une table intime,<br />une cuisine sincère.</h2>
         <div class="space-y-5 text-white/70 leading-relaxed mt-8 max-w-lg">
-          <p>Maison Ambre est née d'une conviction simple : un grand repas se construit avec de grands produits. Pêche de petits bateaux, légumes cueillis le matin, beurres et fromages fermiers.</p>
+          <p>Velora est née d'une conviction simple : un grand repas se construit avec de grands produits. Pêche de petits bateaux, légumes cueillis le matin, beurres et fromages fermiers.</p>
           <p>La carte change au fil des arrivages. Chaque assiette raconte un lieu, une saison, un producteur.</p>
         </div>
         <div class="grid grid-cols-3 gap-6 mt-12 max-w-md">
@@ -300,14 +308,27 @@
       </div>
       <div>
         <p class="eyebrow">Contact</p>
-        <p class="text-white/70 leading-relaxed">02 99 00 00 00<br />bonjour@maison-ambre.fr</p>
+        <p class="text-white/70 leading-relaxed">02 99 00 00 00<br />bonjour@velora-restaurant.fr</p>
       </div>
     </div>
   </section>
 
   <footer class="px-5 sm:px-10 lg:px-12 py-8 border-t border-white/10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-white/40 text-xs">
-      <p class="font-askan text-base text-white/80">Maison Ambre</p>
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" class="w-9 h-9">
+  <circle cx="50" cy="50" r="47" stroke="#c9a96e" stroke-width="1.4"/>
+  <circle cx="50" cy="50" r="42.5" stroke="#c9a96e" stroke-width="0.6" opacity="0.6"/>
+  <path d="M50 14.5 L52.2 20 L50 25.5 L47.8 20 Z" fill="#c9a96e"/>
+  <path d="M30.5 31 H39.5 L52.6 67.6 L50 74 Z" fill="#c9a96e"/>
+  <path d="M69.6 31 L50 74" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M26.5 31 H43.5 M63.5 31 H75" stroke="#c9a96e" stroke-width="1.3" stroke-linecap="round"/>
+</svg>
+        <div class="leading-tight">
+          <p class="font-askan text-lg text-white tracking-[0.32em]">VELORA</p>
+          <p class="text-gold text-[9px] tracking-[0.3em] uppercase">Restaurant gastronomique</p>
+        </div>
+      </div>
       <p>Site de démonstration &middot; Photos Unsplash</p>
       <div class="flex gap-5">
         <a href="#" class="hover:text-gold transition">Instagram</a>

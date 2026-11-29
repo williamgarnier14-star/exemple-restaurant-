@@ -1,4 +1,4 @@
-# Maison Ambre — exemple de site pour restaurant gastronomique
+# Velora — exemple de site pour restaurant gastronomique
 
 Site vitrine haut de gamme, présenté comme exemple aux clients Novara.
 
@@ -6,6 +6,7 @@ Site vitrine haut de gamme, présenté comme exemple aux clients Novara.
 Accueil plein écran · La Maison · Citation · Menus dégustation · Le Chef · Galerie · Avis · Réservation · Infos pratiques
 
 ## Fichiers
+- `assets/logo.svg` : logo complet (monogramme + nom) · `assets/emblem.svg` / `favicon.svg` : monogramme seul
 - `index.html` : la page
 - `styles.css` : CSS Tailwind compilé (prêt pour la production)
 - `assets/img/` : photos (hébergées avec le site)
