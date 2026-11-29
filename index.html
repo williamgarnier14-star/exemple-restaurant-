@@ -1,132 +1,355 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L'Écume - Table de bord de mer</title>
-  <meta name="description" content="L'Écume, restaurant de bord de mer. Produits de la pêche locale, cuisine de saison, vue sur les remparts." />
+  <title>Maison Ambre - Restaurant gastronomique</title>
+  <meta name="description" content="Maison Ambre, restaurant gastronomique face à la mer. Menus dégustation, produits de la marée et des maraîchers, accords mets et vins." />
 
   <!-- Polices -->
   <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/304a6edcec9f8858eeaafc2ac18243f4?family=Askan+Light" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" />
 
+  <link rel="preload" as="image" href="assets/img/hero.jpg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <section class="relative h-screen h-[100svh] w-full overflow-hidden">
+<body class="bg-ink text-white font-inter">
 
-    <!-- Vidéo de fond : remplacer par les images du restaurant -->
-    <video
-      class="hero-video absolute inset-0 w-full h-full object-cover"
-      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260618_174853_aac61aa2-0f3f-4cf1-bc78-7f657dd11164.mp4"
-      autoplay loop muted playsinline
-    ></video>
+  <!-- ============ HERO ============ -->
+  <section id="accueil" class="relative h-screen h-[100svh] w-full overflow-hidden">
+    <img src="assets/img/hero.jpg" alt="Table dressée à la lueur des bougies" class="hero-media absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent"></div>
 
-    <!-- Contenu -->
     <div class="absolute inset-0 z-10 flex flex-col px-4 sm:px-10 lg:px-12 py-4 sm:py-8">
 
       <!-- Navigation -->
       <nav class="flex items-center justify-between">
         <div class="flex items-center bg-black/20 backdrop-blur-md rounded-2xl border border-white/10 px-4 py-2.5 sm:px-6 sm:py-4">
-          <a href="#" class="flex items-center gap-2 sm:gap-3">
-            <svg class="w-5 h-5 sm:w-7 sm:h-7 text-white" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-              <path d="M 228 0 C 172.772 0 128 44.772 128 100 L 128 0 L 0 0 L 0 28 C 0 83.228 44.772 128 100 128 L 0 128 L 0 256 L 28 256 C 83.228 256 128 211.228 128 156 L 128 256 L 256 256 L 256 228 C 256 172.772 211.228 128 156 128 L 256 128 L 256 0 Z" />
-            </svg>
-            <span class="font-askan text-white text-base sm:text-xl tracking-wide">L'Écume</span>
+          <a href="#accueil" class="flex items-center gap-3">
+            <span class="flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-gold/60 font-askan text-gold text-sm sm:text-base">A</span>
+            <span class="font-askan text-white text-base sm:text-xl tracking-wide">Maison Ambre</span>
           </a>
-          <button id="menu-toggle" class="ml-4 sm:ml-32 md:ml-64 lg:ml-96 text-white" aria-label="Ouvrir le menu" aria-expanded="false">
-            <!-- Icône Menu (lucide) -->
-            <svg id="icon-menu" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-            <!-- Icône X (lucide) -->
-            <svg id="icon-close" class="w-5 h-5 sm:w-6 sm:h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <button id="menu-toggle" class="ml-4 sm:ml-32 md:ml-64 lg:ml-96 text-white" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-panel">
+            <svg id="icon-menu" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+            <svg id="icon-close" class="w-5 h-5 sm:w-6 sm:h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
 
-        <a href="#reserver" class="hidden sm:block bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full">
+        <a href="#reserver" class="hidden sm:block bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full hover:bg-gold hover:text-white transition">
           Réserver une table
         </a>
       </nav>
 
-      <!-- Menu mobile -->
-      <div id="mobile-menu" class="hidden sm:hidden absolute top-[4.5rem] left-4 right-4 bg-black/30 backdrop-blur-xl rounded-2xl p-5 border border-white/10">
-        <div class="flex flex-col gap-4">
-          <a href="#carte" class="text-white text-base">La carte</a>
-          <a href="#histoire" class="text-white text-base">Notre histoire</a>
-          <a href="#contact" class="text-white text-base">Contact</a>
-          <a href="#reserver" class="w-full text-center bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full mt-1">
+      <!-- Menu déroulant -->
+      <div id="menu-panel" class="hidden absolute top-[4.5rem] sm:top-[6.5rem] left-4 right-4 sm:left-10 sm:right-auto sm:w-80 bg-black/40 backdrop-blur-xl rounded-2xl p-6 border border-white/10">
+        <div class="flex flex-col gap-4 font-askan text-xl">
+          <a href="#maison" class="menu-link text-white hover:text-gold transition">La Maison</a>
+          <a href="#menus" class="menu-link text-white hover:text-gold transition">Les Menus</a>
+          <a href="#chef" class="menu-link text-white hover:text-gold transition">Le Chef</a>
+          <a href="#galerie" class="menu-link text-white hover:text-gold transition">Galerie</a>
+          <a href="#infos" class="menu-link text-white hover:text-gold transition">Infos pratiques</a>
+          <a href="#reserver" class="menu-link font-inter w-full text-center bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full mt-2">
             Réserver une table
           </a>
         </div>
       </div>
 
-      <!-- Espaceur mobile -->
       <div class="flex-1 sm:hidden"></div>
 
       <!-- Contenu principal -->
       <div class="flex flex-col sm:flex-1 sm:flex-row sm:items-end pb-4 sm:pb-12 lg:pb-16 sm:mt-auto">
-
-        <!-- Colonne gauche -->
         <div class="flex flex-col gap-4 sm:gap-6 sm:flex-1">
-          <h1 class="font-askan text-white text-[2rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] leading-[1.05] tracking-tight max-w-[700px]">
-            La mer, servie à sa juste saison.
+          <p class="text-gold text-[11px] sm:text-xs tracking-[0.35em] uppercase">Restaurant gastronomique</p>
+          <h1 class="font-askan text-white text-[2.2rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] leading-[1.05] tracking-tight max-w-[760px]">
+            L'art de la table, à fleur de mer.
           </h1>
-
           <p class="text-white/70 text-xs sm:text-base md:text-lg max-w-[520px] leading-relaxed">
-            L'Écume est une table de bord de mer. Pêche du jour, légumes des maraîchers voisins et une cuisine sincère, face aux remparts.
+            Une cuisine d'auteur, guidée par la marée et les saisons. Vingt couverts, une vue sur l'horizon, et le temps de savourer.
           </p>
 
-          <form id="booking-form" class="relative w-full max-w-[460px] bg-black/30 backdrop-blur-md rounded-full border border-white/10">
-            <label for="email" class="sr-only">Votre adresse email</label>
-            <input
-              id="email" type="email" required
-              placeholder="Votre email pour réserver"
-              class="w-full bg-transparent text-white placeholder-white/60 outline-none px-4 sm:px-6 py-3 sm:py-4 pr-32 sm:pr-48 text-sm rounded-full"
-            />
-            <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-white text-gray-900 text-xs sm:text-sm font-medium px-3 sm:px-6 py-2 sm:py-3 rounded-full">
-              Réserver
+          <form id="hero-form" class="relative w-full max-w-[460px] bg-black/30 backdrop-blur-md rounded-full border border-white/10">
+            <label for="hero-email" class="sr-only">Votre adresse email</label>
+            <input id="hero-email" type="email" required placeholder="Recevoir nos menus de saison"
+              class="w-full bg-transparent text-white placeholder-white/60 outline-none px-4 sm:px-6 py-3 sm:py-4 pr-32 sm:pr-44 text-sm rounded-full" />
+            <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-white text-gray-900 text-xs sm:text-sm font-medium px-3 sm:px-6 py-2 sm:py-3 rounded-full hover:bg-gold hover:text-white transition">
+              S'inscrire
             </button>
           </form>
 
-          <!-- Pastilles (mobile) -->
           <div class="flex sm:hidden flex-wrap gap-2 mt-2">
-            <span class="bg-black/30 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full border border-white/10">Pêche du jour</span>
-            <span class="bg-black/30 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full border border-white/10">Cuisine de saison</span>
-            <span class="bg-black/30 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full border border-white/10">Terrasse face à la mer</span>
+            <span class="pill text-xs px-3 py-1.5">Menus dégustation</span>
+            <span class="pill text-xs px-3 py-1.5">Accords mets &amp; vins</span>
+            <span class="pill text-xs px-3 py-1.5">Vue sur la mer</span>
           </div>
         </div>
 
-        <!-- Colonne droite (desktop) -->
         <div class="hidden sm:flex flex-col items-end gap-2 self-end">
-          <span class="bg-black/30 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2 rounded-full border border-white/10">Pêche du jour</span>
-          <span class="bg-black/30 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2 rounded-full border border-white/10">Cuisine de saison</span>
-          <span class="bg-black/30 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2 rounded-full border border-white/10">Terrasse face à la mer</span>
+          <span class="pill text-xs sm:text-sm px-4 py-2">Menus dégustation</span>
+          <span class="pill text-xs sm:text-sm px-4 py-2">Accords mets &amp; vins</span>
+          <span class="pill text-xs sm:text-sm px-4 py-2">Vue sur la mer</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ LA MAISON ============ -->
+  <section id="maison" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+      <div class="reveal">
+        <p class="eyebrow">La Maison</p>
+        <h2 class="title">Une table intime,<br />une cuisine sincère.</h2>
+        <div class="space-y-5 text-white/70 leading-relaxed mt-8 max-w-lg">
+          <p>Maison Ambre est née d'une conviction simple : un grand repas se construit avec de grands produits. Pêche de petits bateaux, légumes cueillis le matin, beurres et fromages fermiers.</p>
+          <p>La carte change au fil des arrivages. Chaque assiette raconte un lieu, une saison, un producteur.</p>
+        </div>
+        <div class="grid grid-cols-3 gap-6 mt-12 max-w-md">
+          <div><p class="font-askan text-4xl text-gold">20</p><p class="text-white/50 text-xs mt-1 uppercase tracking-widest">Couverts</p></div>
+          <div><p class="font-askan text-4xl text-gold">15</p><p class="text-white/50 text-xs mt-1 uppercase tracking-widest">Producteurs</p></div>
+          <div><p class="font-askan text-4xl text-gold">350</p><p class="text-white/50 text-xs mt-1 uppercase tracking-widest">Références vins</p></div>
+        </div>
+      </div>
+      <div class="reveal relative">
+        <img src="assets/img/salle.jpg" alt="Salle du restaurant, tables nappées de blanc" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-2xl" />
+        <img src="assets/img/assiette.jpg" alt="Assiette signature de poisson et légumes" loading="lazy" class="hidden sm:block absolute -bottom-10 -left-10 w-48 aspect-[3/4] object-cover rounded-2xl border-4 border-ink" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CITATION ============ -->
+  <section class="relative py-28 sm:py-40 overflow-hidden">
+    <img src="assets/img/terrasse.jpg" alt="Terrasse face à la mer" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-black/65"></div>
+    <blockquote class="reveal relative z-10 max-w-4xl mx-auto px-5 text-center">
+      <p class="font-askan text-3xl sm:text-5xl leading-tight">« Chaque assiette a son histoire. Nous la racontons avec émotion, nous la servons avec exigence. »</p>
+      <footer class="mt-8 text-gold text-xs tracking-[0.35em] uppercase">Le Chef</footer>
+    </blockquote>
+  </section>
+
+  <!-- ============ MENUS ============ -->
+  <section id="menus" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center max-w-2xl mx-auto">
+        <p class="eyebrow">Les Menus</p>
+        <h2 class="title">Trois voyages,<br />une même exigence.</h2>
+        <p class="text-white/60 mt-6 leading-relaxed">Menus servis à l'ensemble de la table. Allergies et régimes particuliers pris en compte sur demande lors de la réservation.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-16">
+        <article class="reveal card">
+          <p class="eyebrow !mb-3">Déjeuner</p>
+          <h3 class="font-askan text-3xl">Escale</h3>
+          <p class="text-white/50 text-sm mt-1">4 temps &middot; du mardi au vendredi midi</p>
+          <ul class="dish-list">
+            <li>Huître creuse, pomme verte &amp; caviar d'Aquitaine</li>
+            <li>Lieu jaune de ligne, beurre blanc au cidre</li>
+            <li>Pigeon rôti, betterave &amp; jus corsé</li>
+            <li>Soufflé chaud au sarrasin</li>
+          </ul>
+          <p class="price">65 €</p>
+        </article>
+
+        <article class="reveal card border-gold/40 bg-white/[0.04]">
+          <p class="eyebrow !mb-3">Signature</p>
+          <h3 class="font-askan text-3xl">Marée</h3>
+          <p class="text-white/50 text-sm mt-1">6 temps &middot; midi et soir</p>
+          <ul class="dish-list">
+            <li>Saint-Jacques crues, agrumes &amp; algues</li>
+            <li>Homard bleu, bisque légère au corail</li>
+            <li>Turbot sauvage, poireaux brûlés</li>
+            <li>Ris de veau, morilles &amp; vin jaune</li>
+            <li>Fromages affinés de nos fermes</li>
+            <li>Framboise, vanille &amp; fleur de sel</li>
+          </ul>
+          <p class="price">125 €</p>
+        </article>
+
+        <article class="reveal card">
+          <p class="eyebrow !mb-3">Carte blanche</p>
+          <h3 class="font-askan text-3xl">Horizon</h3>
+          <p class="text-white/50 text-sm mt-1">8 temps &middot; le soir uniquement</p>
+          <ul class="dish-list">
+            <li>Le menu du jour, au gré des arrivages</li>
+            <li>Composé par le chef chaque matin</li>
+            <li>Servi en surprise, sans carte</li>
+            <li>Pour toute la table</li>
+          </ul>
+          <p class="price">165 €</p>
+        </article>
+      </div>
+
+      <p class="reveal text-center text-white/50 text-sm mt-10">Accord mets &amp; vins par notre sommelier : <span class="text-gold">à partir de 55 €</span></p>
+    </div>
+  </section>
+
+  <!-- ============ CHEF ============ -->
+  <section id="chef" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32 bg-white/[0.02] border-y border-white/5">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+      <div class="reveal order-2 lg:order-1">
+        <img src="assets/img/chef.jpg" alt="Le chef dressant une assiette en cuisine" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-2xl" />
+      </div>
+      <div class="reveal order-1 lg:order-2">
+        <p class="eyebrow">Le Chef</p>
+        <h2 class="title">Julien Marceau</h2>
+        <div class="space-y-5 text-white/70 leading-relaxed mt-8 max-w-lg">
+          <p>Formé dans les grandes maisons parisiennes, puis au Japon, Julien revient sur la côte avec une idée fixe : laisser le produit parler.</p>
+          <p>Sa cuisine est précise, épurée, iodée. Des gestes justes, des cuissons maîtrisées, et toujours une part d'émotion.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-10">
+          <span class="pill text-sm px-4 py-2">Cuisine d'auteur</span>
+          <span class="pill text-sm px-4 py-2">Produits de la marée</span>
+          <span class="pill text-sm px-4 py-2">Circuit court</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERIE ============ -->
+  <section id="galerie" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div>
+          <p class="eyebrow">Galerie</p>
+          <h2 class="title">Instants choisis.</h2>
+        </div>
+        <p class="text-white/50 max-w-sm text-sm leading-relaxed">La salle, la cuisine, les assiettes. Un aperçu de ce qui vous attend.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 grid-flow-dense auto-rows-[160px] sm:auto-rows-[220px] gap-3 sm:gap-4">
+        <img src="assets/img/assiette.jpg" alt="Assiette de poisson" loading="lazy" class="gal md:row-span-2" />
+        <img src="assets/img/salle.jpg" alt="La salle" loading="lazy" class="gal col-span-2" />
+        <img src="assets/img/dessert.jpg" alt="Dessert aux framboises" loading="lazy" class="gal md:row-span-2" />
+        <img src="assets/img/bar.jpg" alt="Service au bar" loading="lazy" class="gal" />
+        <img src="assets/img/cuisine.jpg" alt="Préparation en cuisine" loading="lazy" class="gal" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AVIS ============ -->
+  <section class="px-5 sm:px-10 lg:px-12 pb-24 sm:pb-32">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+      <figure class="reveal card">
+        <p class="text-gold tracking-widest">★★★★★</p>
+        <blockquote class="font-askan text-xl leading-snug mt-4">« Un moment hors du temps. Le service est d'une élégance rare. »</blockquote>
+        <figcaption class="text-white/50 text-sm mt-6">Claire &middot; anniversaire de mariage</figcaption>
+      </figure>
+      <figure class="reveal card">
+        <p class="text-gold tracking-widest">★★★★★</p>
+        <blockquote class="font-askan text-xl leading-snug mt-4">« Le homard et l'accord vins : une vraie émotion. On reviendra. »</blockquote>
+        <figcaption class="text-white/50 text-sm mt-6">Thomas &middot; dîner d'affaires</figcaption>
+      </figure>
+      <figure class="reveal card">
+        <p class="text-gold tracking-widest">★★★★★</p>
+        <blockquote class="font-askan text-xl leading-snug mt-4">« Une vue superbe, une cuisine fine et généreuse. Parfait. »</blockquote>
+        <figcaption class="text-white/50 text-sm mt-6">Sophie &middot; week-end en amoureux</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ RÉSERVATION ============ -->
+  <section id="reserver" class="relative px-5 sm:px-10 lg:px-12 py-24 sm:py-32 overflow-hidden">
+    <img src="assets/img/facade.jpg" alt="La façade du restaurant le soir" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-black/65"></div>
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <div class="reveal text-center">
+        <p class="eyebrow">Réservation</p>
+        <h2 class="title">Réservez votre table.</h2>
+        <p class="text-white/70 mt-6">Confirmation par email sous 24 h. Pour un groupe ou une privatisation, appelez-nous.</p>
+      </div>
+
+      <form id="booking-form" class="reveal mt-12 bg-black/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-10 grid sm:grid-cols-2 gap-4">
+        <label class="field"><span>Date</span><input type="date" required name="date" /></label>
+        <label class="field"><span>Heure</span>
+          <select required name="heure">
+            <option value="">Choisir</option>
+            <option>12:00</option><option>12:30</option><option>13:00</option>
+            <option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option>
+          </select>
+        </label>
+        <label class="field"><span>Couverts</span>
+          <select required name="couverts">
+            <option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </label>
+        <label class="field"><span>Menu souhaité</span>
+          <select name="menu">
+            <option>Je choisirai sur place</option><option>Escale</option><option>Marée</option><option>Horizon</option>
+          </select>
+        </label>
+        <label class="field"><span>Nom</span><input type="text" required name="nom" placeholder="Votre nom" /></label>
+        <label class="field"><span>Email</span><input type="email" required name="email" placeholder="vous@exemple.fr" /></label>
+        <label class="field sm:col-span-2"><span>Message (allergies, occasion…)</span><textarea name="message" rows="3" placeholder="Une précision pour l'équipe ?"></textarea></label>
+        <button type="submit" class="sm:col-span-2 mt-2 bg-white text-gray-900 font-medium text-sm px-6 py-4 rounded-full hover:bg-gold hover:text-white transition">
+          Demander une réservation
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ INFOS ============ -->
+  <section id="infos" class="px-5 sm:px-10 lg:px-12 py-20">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-10 text-sm">
+      <div>
+        <p class="eyebrow">Adresse</p>
+        <p class="text-white/70 leading-relaxed">12 quai des Corsaires<br />35400 Saint-Malo</p>
+      </div>
+      <div>
+        <p class="eyebrow">Horaires</p>
+        <p class="text-white/70 leading-relaxed">Mardi au samedi<br />12 h – 13 h 30 &middot; 19 h 30 – 21 h 30<br />Fermé dimanche et lundi</p>
+      </div>
+      <div>
+        <p class="eyebrow">Contact</p>
+        <p class="text-white/70 leading-relaxed">02 99 00 00 00<br />bonjour@maison-ambre.fr</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="px-5 sm:px-10 lg:px-12 py-8 border-t border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-white/40 text-xs">
+      <p class="font-askan text-base text-white/80">Maison Ambre</p>
+      <p>Site de démonstration &middot; Photos Unsplash</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-gold transition">Instagram</a>
+        <a href="#" class="hover:text-gold transition">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
+    // Menu
     const toggle = document.getElementById('menu-toggle');
-    const menu = document.getElementById('mobile-menu');
+    const panel = document.getElementById('menu-panel');
     const iconMenu = document.getElementById('icon-menu');
     const iconClose = document.getElementById('icon-close');
-
-    toggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('hidden') === false;
+    function setMenu(open) {
+      panel.classList.toggle('hidden', !open);
       iconMenu.classList.toggle('hidden', open);
       iconClose.classList.toggle('hidden', !open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    });
+    }
+    toggle.addEventListener('click', () => setMenu(panel.classList.contains('hidden')));
+    document.querySelectorAll('.menu-link').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-    document.getElementById('booking-form').addEventListener('submit', (e) => {
+    // Formulaires (démo)
+    document.getElementById('hero-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('email').value;
-      alert('Merci ! Nous revenons vers vous très vite pour confirmer votre table : ' + email);
+      alert('Merci ! Nos prochains menus de saison seront envoyés à : ' + document.getElementById('hero-email').value);
       e.target.reset();
     });
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target));
+      alert(`Merci ${d.nom} ! Votre demande pour ${d.couverts} personne(s), le ${d.date} à ${d.heure}, a bien été envoyée. Confirmation par email sous 24 h.`);
+      e.target.reset();
+    });
+
+    // Apparition au scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 </body>
 </html>

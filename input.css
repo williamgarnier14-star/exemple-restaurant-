@@ -7,9 +7,36 @@ body {
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #0b0b0b;
+  background: #0c0b0a;
 }
-/* Point focal de la vidéo selon l'écran */
-.hero-video { object-position: 80% center; }
-@media (min-width: 768px)  { .hero-video { object-position: right center; } }
-@media (min-width: 1024px) { .hero-video { object-position: center center; } }
+
+/* Photo du hero : point focal + zoom lent */
+.hero-media { object-position: 70% center; animation: slowzoom 24s ease-out forwards; }
+@media (min-width: 768px)  { .hero-media { object-position: right center; } }
+@media (min-width: 1024px) { .hero-media { object-position: center center; } }
+@keyframes slowzoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+@layer components {
+  .pill { @apply bg-black/30 backdrop-blur-md text-white rounded-full border border-white/10; }
+  .eyebrow { @apply text-gold text-[11px] sm:text-xs tracking-[0.35em] uppercase mb-5; }
+  .title { @apply font-askan text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight; }
+  .card { @apply rounded-2xl border border-white/10 p-8 flex flex-col; }
+  .dish-list { @apply mt-8 space-y-3 text-white/70 text-sm leading-relaxed flex-1; }
+  .dish-list li { @apply border-b border-white/5 pb-3; }
+  .price { @apply font-askan text-3xl text-gold mt-8; }
+  .gal { @apply w-full h-full object-cover rounded-xl transition duration-700 hover:scale-[1.02]; }
+  .field { @apply flex flex-col gap-2 text-xs uppercase tracking-widest text-white/60; }
+  .field input, .field select, .field textarea {
+    @apply bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm normal-case tracking-normal text-white outline-none focus:border-gold/70 transition;
+    color-scheme: dark;
+  }
+  .field select option { @apply bg-ink; }
+}
+
+/* Apparition douce */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-media { animation: none; }
+}
