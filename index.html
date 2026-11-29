@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Écume - Table de bord de mer</title>
+  <meta name="description" content="L'Écume, restaurant de bord de mer. Produits de la pêche locale, cuisine de saison, vue sur les remparts." />
+
+  <!-- Polices -->
+  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/304a6edcec9f8858eeaafc2ac18243f4?family=Askan+Light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="relative h-screen h-[100svh] w-full overflow-hidden">
+
+    <!-- Vidéo de fond : remplacer par les images du restaurant -->
+    <video
+      class="hero-video absolute inset-0 w-full h-full object-cover"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260618_174853_aac61aa2-0f3f-4cf1-bc78-7f657dd11164.mp4"
+      autoplay loop muted playsinline
+    ></video>
+
+    <!-- Contenu -->
+    <div class="absolute inset-0 z-10 flex flex-col px-4 sm:px-10 lg:px-12 py-4 sm:py-8">
+
+      <!-- Navigation -->
+      <nav class="flex items-center justify-between">
+        <div class="flex items-center bg-black/20 backdrop-blur-md rounded-2xl border border-white/10 px-4 py-2.5 sm:px-6 sm:py-4">
+          <a href="#" class="flex items-center gap-2 sm:gap-3">
+            <svg class="w-5 h-5 sm:w-7 sm:h-7 text-white" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M 228 0 C 172.772 0 128 44.772 128 100 L 128 0 L 0 0 L 0 28 C 0 83.228 44.772 128 100 128 L 0 128 L 0 256 L 28 256 C 83.228 256 128 211.228 128 156 L 128 256 L 256 256 L 256 228 C 256 172.772 211.228 128 156 128 L 256 128 L 256 0 Z" />
+            </svg>
+            <span class="font-askan text-white text-base sm:text-xl tracking-wide">L'Écume</span>
+          </a>
+          <button id="menu-toggle" class="ml-4 sm:ml-32 md:ml-64 lg:ml-96 text-white" aria-label="Ouvrir le menu" aria-expanded="false">
+            <!-- Icône Menu (lucide) -->
+            <svg id="icon-menu" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <!-- Icône X (lucide) -->
+            <svg id="icon-close" class="w-5 h-5 sm:w-6 sm:h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <a href="#reserver" class="hidden sm:block bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full">
+          Réserver une table
+        </a>
+      </nav>
+
+      <!-- Menu mobile -->
+      <div id="mobile-menu" class="hidden sm:hidden absolute top-[4.5rem] left-4 right-4 bg-black/30 backdrop-blur-xl rounded-2xl p-5 border border-white/10">
+        <div class="flex flex-col gap-4">
+          <a href="#carte" class="text-white text-base">La carte</a>
+          <a href="#histoire" class="text-white text-base">Notre histoire</a>
+          <a href="#contact" class="text-white text-base">Contact</a>
+          <a href="#reserver" class="w-full text-center bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full mt-1">
+            Réserver une table
+          </a>
+        </div>
+      </div>
+
+      <!-- Espaceur mobile -->
+      <div class="flex-1 sm:hidden"></div>
+
+      <!-- Contenu principal -->
+      <div class="flex flex-col sm:flex-1 sm:flex-row sm:items-end pb-4 sm:pb-12 lg:pb-16 sm:mt-auto">
+
+        <!-- Colonne gauche -->
+        <div class="flex flex-col gap-4 sm:gap-6 sm:flex-1">
+          <h1 class="font-askan text-white text-[2rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] leading-[1.05] tracking-tight max-w-[700px]">
+            La mer, servie à sa juste saison.
+          </h1>
+
+          <p class="text-white/70 text-xs sm:text-base md:text-lg max-w-[520px] leading-relaxed">
+            L'Écume est une table de bord de mer. Pêche du jour, légumes des maraîchers voisins et une cuisine sincère, face aux remparts.
+          </p>
+
+          <form id="booking-form" class="relative w-full max-w-[460px] bg-black/30 backdrop-blur-md rounded-full border border-white/10">
+            <label for="email" class="sr-only">Votre adresse email</label>
+            <input
+              id="email" type="email" required
+              placeholder="Votre email pour réserver"
+              class="w-full bg-transparent text-white placeholder-white/60 outline-none px-4 sm:px-6 py-3 sm:py-4 pr-32 sm:pr-48 text-sm rounded-full"
+            />
+            <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-white text-gray-900 text-xs sm:text-sm font-medium px-3 sm:px-6 py-2 sm:py-3 rounded-full">
+              Réserver
+            </button>
+          </form>
+
+          <!-- Pastilles (mobile) -->
+          <div class="flex sm:hidden flex-wrap gap-2 mt-2">
+            <span class="bg-black/30 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full border border-white/10">Pêche du jour</span>
+            <span class="bg-black/30 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full border border-white/10">Cuisine de saison</span>
+            <span class="bg-black/30 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full border border-white/10">Terrasse face à la mer</span>
+          </div>
+        </div>
+
+        <!-- Colonne droite (desktop) -->
+        <div class="hidden sm:flex flex-col items-end gap-2 self-end">
+          <span class="bg-black/30 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2 rounded-full border border-white/10">Pêche du jour</span>
+          <span class="bg-black/30 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2 rounded-full border border-white/10">Cuisine de saison</span>
+          <span class="bg-black/30 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2 rounded-full border border-white/10">Terrasse face à la mer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      iconMenu.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      alert('Merci ! Nous revenons vers vous très vite pour confirmer votre table : ' + email);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
