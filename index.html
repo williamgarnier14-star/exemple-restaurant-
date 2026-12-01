@@ -1,376 +1,433 @@
 <!doctype html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr" class="no-js scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velora - Restaurant gastronomique</title>
+
+  <title>Velora — Restaurant gastronomique à Saint-Malo</title>
+  <meta name="description" content="Velora, table gastronomique face à la mer à Saint-Malo. Menus dégustation de la marée et des saisons, accords mets et vins. Réservez votre table." />
+  <link rel="canonical" href="https://velora.exemple.fr/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="description" content="Velora, restaurant gastronomique face à la mer. Menus dégustation, produits de la marée et des maraîchers, accords mets et vins." />
+  <meta name="theme-color" content="#0c0b0a" />
 
-  <!-- Polices -->
-  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/304a6edcec9f8858eeaafc2ac18243f4?family=Askan+Light" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Velora — Restaurant gastronomique à Saint-Malo" />
+  <meta property="og:description" content="Table gastronomique face à la mer. Menus dégustation de la marée et des saisons, accords mets et vins." />
+  <meta property="og:image" content="https://velora.exemple.fr/assets/img/og-image.jpg" />
+  <meta property="og:locale" content="fr_FR" />
 
-  <link rel="preload" as="image" href="assets/img/hero.jpg" />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/img/hero.webp" />
   <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Velora",
+    "url": "https://velora.exemple.fr/",
+    "image": "https://velora.exemple.fr/assets/img/og-image.jpg",
+    "telephone": "+33 2 99 00 00 00",
+    "email": "bonjour@velora-restaurant.fr",
+    "servesCuisine": ["Gastronomique", "Produits de la mer"],
+    "priceRange": "€€€€",
+    "acceptsReservations": "True",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "12 quai des Corsaires",
+      "postalCode": "35400",
+      "addressLocality": "Saint-Malo",
+      "addressCountry": "FR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "12:00", "closes": "13:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "19:30", "closes": "21:30" }
+    ]
+  }
+  </script>
 </head>
-<body class="bg-ink text-white font-inter">
+<body>
 
-  <!-- ============ HERO ============ -->
-  <section id="accueil" class="relative h-screen h-[100svh] w-full overflow-hidden">
-    <img src="assets/img/hero.jpg" alt="Table dressée à la lueur des bougies" class="hero-media absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent"></div>
+  <!-- Rideau d'ouverture : le monogramme se dessine (1re visite de la session) -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="flex flex-col items-center gap-7">
+      <svg viewBox="0 0 100 100" fill="none" class="w-24 h-24 sm:w-28 sm:h-28">
+        <circle class="draw" pathLength="1" cx="50" cy="50" r="47" stroke="#c9a96e" stroke-width="1.2" transform="rotate(-90 50 50)" />
+        <circle class="draw draw-2" pathLength="1" cx="50" cy="50" r="42.5" stroke="#c9a96e" stroke-width="0.5" opacity="0.6" transform="rotate(-90 50 50)" />
+        <path class="fill-in" d="M50 14.5 L52.2 20 L50 25.5 L47.8 20 Z" fill="#c9a96e" />
+        <path class="fill-in" d="M30.5 31 H39.5 L52.6 67.6 L50 74 Z" fill="#c9a96e" />
+        <path class="draw draw-3" pathLength="1" d="M69.6 31 L50 74" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round" />
+        <path class="draw draw-3" pathLength="1" d="M26.5 31 H43.5 M63.5 31 H75" stroke="#c9a96e" stroke-width="1.3" stroke-linecap="round" />
+      </svg>
+      <p class="intro-word font-display text-2xl sm:text-3xl text-ink pl-[0.42em]">VELORA</p>
+    </div>
+  </div>
 
-    <div class="absolute inset-0 z-10 flex flex-col px-4 sm:px-10 lg:px-12 py-4 sm:py-8">
-
-      <!-- Navigation -->
-      <nav class="flex items-center justify-between">
-        <div class="flex items-center bg-black/20 backdrop-blur-md rounded-2xl border border-white/10 px-4 py-2.5 sm:px-6 sm:py-4">
-          <a href="#accueil" class="flex items-center gap-3">
-            <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" class="w-8 h-8 sm:w-10 sm:h-10 shrink-0">
-  <circle cx="50" cy="50" r="47" stroke="#c9a96e" stroke-width="1.4"/>
-  <circle cx="50" cy="50" r="42.5" stroke="#c9a96e" stroke-width="0.6" opacity="0.6"/>
-  <path d="M50 14.5 L52.2 20 L50 25.5 L47.8 20 Z" fill="#c9a96e"/>
-  <path d="M30.5 31 H39.5 L52.6 67.6 L50 74 Z" fill="#c9a96e"/>
-  <path d="M69.6 31 L50 74" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M26.5 31 H43.5 M63.5 31 H75" stroke="#c9a96e" stroke-width="1.3" stroke-linecap="round"/>
-</svg>
-            <span class="font-askan text-white text-base sm:text-xl tracking-[0.32em] pl-[0.32em]">VELORA</span>
-          </a>
-          <button id="menu-toggle" class="ml-4 sm:ml-32 md:ml-64 lg:ml-96 text-white" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-panel">
-            <svg id="icon-menu" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
-            <svg id="icon-close" class="w-5 h-5 sm:w-6 sm:h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-
-        <a href="#reserver" class="hidden sm:block bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full hover:bg-gold hover:text-white transition">
-          Réserver une table
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-nav fixed inset-x-0 top-0 z-50 px-4 sm:px-10 lg:px-12 pt-4 sm:pt-7" id="site-header">
+    <nav class="flex items-center justify-between" aria-label="Navigation principale">
+      <div class="nav-shell glass flex items-center rounded-2xl px-4 py-2.5 sm:px-6 sm:py-3.5">
+        <a href="#accueil" class="flex items-center gap-3" aria-label="Velora, retour en haut de page">
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" class="w-8 h-8 sm:w-10 sm:h-10 shrink-0">
+            <circle cx="50" cy="50" r="47" stroke="#c9a96e" stroke-width="1.4" />
+            <circle cx="50" cy="50" r="42.5" stroke="#c9a96e" stroke-width="0.6" opacity="0.6" />
+            <path d="M50 14.5 L52.2 20 L50 25.5 L47.8 20 Z" fill="#c9a96e" />
+            <path d="M30.5 31 H39.5 L52.6 67.6 L50 74 Z" fill="#c9a96e" />
+            <path d="M69.6 31 L50 74" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M26.5 31 H43.5 M63.5 31 H75" stroke="#c9a96e" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+          <span class="font-display text-ink text-lg sm:text-xl tracking-[0.32em] pl-[0.32em]">VELORA</span>
         </a>
-      </nav>
-
-      <!-- Menu déroulant -->
-      <div id="menu-panel" class="hidden absolute top-[4.5rem] sm:top-[6.5rem] left-4 right-4 sm:left-10 sm:right-auto sm:w-80 bg-black/40 backdrop-blur-xl rounded-2xl p-6 border border-white/10">
-        <div class="flex flex-col gap-4 font-askan text-xl">
-          <a href="#maison" class="menu-link text-white hover:text-gold transition">La Maison</a>
-          <a href="#menus" class="menu-link text-white hover:text-gold transition">Les Menus</a>
-          <a href="#chef" class="menu-link text-white hover:text-gold transition">Le Chef</a>
-          <a href="#galerie" class="menu-link text-white hover:text-gold transition">Galerie</a>
-          <a href="#infos" class="menu-link text-white hover:text-gold transition">Infos pratiques</a>
-          <a href="#reserver" class="menu-link font-inter w-full text-center bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full mt-2">
-            Réserver une table
-          </a>
-        </div>
+        <button id="menu-toggle" type="button" class="ml-5 sm:ml-12 md:ml-40 lg:ml-96 p-1 text-ink" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-panel">
+          <svg id="icon-menu" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="8" y2="8"/><line x1="8" x2="20" y1="16" y2="16"/></svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
-      <div class="flex-1 sm:hidden"></div>
+      <a href="#reserver" class="btn btn-primary hidden sm:inline-flex">Réserver une table</a>
+    </nav>
 
-      <!-- Contenu principal -->
-      <div class="flex flex-col sm:flex-1 sm:flex-row sm:items-end pb-4 sm:pb-12 lg:pb-16 sm:mt-auto">
-        <div class="flex flex-col gap-4 sm:gap-6 sm:flex-1">
-          <p class="text-gold text-[11px] sm:text-xs tracking-[0.35em] uppercase">Restaurant gastronomique</p>
-          <h1 class="font-askan text-white text-[2.2rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] leading-[1.05] tracking-tight max-w-[760px]">
-            L'art de la table, à fleur de mer.
-          </h1>
-          <p class="text-white/70 text-xs sm:text-base md:text-lg max-w-[520px] leading-relaxed">
-            Une cuisine d'auteur, guidée par la marée et les saisons. Vingt couverts, une vue sur l'horizon, et le temps de savourer.
-          </p>
+    <div id="menu-panel" class="menu-panel glass bg-black/60 backdrop-blur-xl absolute top-[4.6rem] sm:top-[6.4rem] left-4 right-4 sm:left-10 sm:right-auto sm:w-96 rounded-2xl p-7">
+      <ul class="flex flex-col gap-1 font-display text-3xl font-light">
+        <li><a href="#maison" class="menu-link flex items-baseline gap-4 py-1.5 hover:text-accent-soft transition-colors"><span class="text-accent text-xs font-sans tracking-widest">01</span>La Maison</a></li>
+        <li><a href="#menus" class="menu-link flex items-baseline gap-4 py-1.5 hover:text-accent-soft transition-colors"><span class="text-accent text-xs font-sans tracking-widest">02</span>Les Menus</a></li>
+        <li><a href="#chef" class="menu-link flex items-baseline gap-4 py-1.5 hover:text-accent-soft transition-colors"><span class="text-accent text-xs font-sans tracking-widest">03</span>Le Chef</a></li>
+        <li><a href="#galerie" class="menu-link flex items-baseline gap-4 py-1.5 hover:text-accent-soft transition-colors"><span class="text-accent text-xs font-sans tracking-widest">04</span>Galerie</a></li>
+        <li><a href="#infos" class="menu-link flex items-baseline gap-4 py-1.5 hover:text-accent-soft transition-colors"><span class="text-accent text-xs font-sans tracking-widest">05</span>Nous trouver</a></li>
+      </ul>
+      <a href="#reserver" class="menu-link btn btn-primary w-full mt-6">Réserver une table</a>
+    </div>
+  </header>
 
-          <form id="hero-form" class="relative w-full max-w-[460px] bg-black/30 backdrop-blur-md rounded-full border border-white/10">
-            <label for="hero-email" class="sr-only">Votre adresse email</label>
-            <input id="hero-email" type="email" required placeholder="Recevoir nos menus de saison"
-              class="w-full bg-transparent text-white placeholder-white/60 outline-none px-4 sm:px-6 py-3 sm:py-4 pr-32 sm:pr-44 text-sm rounded-full" />
-            <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-white text-gray-900 text-xs sm:text-sm font-medium px-3 sm:px-6 py-2 sm:py-3 rounded-full hover:bg-gold hover:text-white transition">
-              S'inscrire
-            </button>
-          </form>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="accueil" class="grain relative min-h-[100svh] w-full overflow-hidden">
+      <img src="assets/img/hero.webp" width="2000" height="1334" alt="Table dressée à la lueur des bougies, assiette de poisson servie" class="hero-media absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/20 to-transparent"></div>
 
-          <div class="flex sm:hidden flex-wrap gap-2 mt-2">
-            <span class="pill text-xs px-3 py-1.5">Menus dégustation</span>
-            <span class="pill text-xs px-3 py-1.5">Accords mets &amp; vins</span>
-            <span class="pill text-xs px-3 py-1.5">Vue sur la mer</span>
+      <div class="relative z-10 flex min-h-[100svh] flex-col px-4 sm:px-10 lg:px-12 pt-28 sm:pt-36 pb-6 sm:pb-12 lg:pb-16">
+        <div class="flex-1"></div>
+        <div class="flex flex-col sm:flex-row sm:items-end gap-8">
+          <div class="flex flex-col gap-5 sm:gap-7 sm:flex-1">
+            <p class="eyebrow hero-fade" style="--d: 200ms">Restaurant gastronomique &middot; Saint-Malo</p>
+            <h1 class="font-display font-light text-ink text-[2.7rem] sm:text-[4rem] md:text-[5rem] lg:text-[6.2rem] leading-[1] tracking-tight max-w-[820px]">
+              <span class="line"><span style="--d: 250ms">L'art de la table,</span></span>
+              <span class="line"><span style="--d: 370ms"><em class="italic text-accent-soft">à fleur</em> de mer.</span></span>
+            </h1>
+            <p class="hero-fade text-ink/75 text-sm sm:text-lg max-w-[500px] leading-relaxed" style="--d: 650ms">
+              Une cuisine d'auteur guidée par la marée et les saisons. Vingt couverts, l'horizon pour décor, et le temps de savourer.
+            </p>
+            <div class="hero-fade flex flex-wrap gap-3" style="--d: 780ms">
+              <a href="#reserver" class="btn btn-primary">Réserver une table <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="#menus" class="btn btn-ghost">Découvrir les menus</a>
+            </div>
+          </div>
+
+          <ul class="hero-fade hidden sm:flex flex-col items-end gap-2" style="--d: 950ms">
+            <li class="pill text-sm px-4 py-2">Menus dégustation</li>
+            <li class="pill text-sm px-4 py-2">Accords mets &amp; vins</li>
+            <li class="pill text-sm px-4 py-2">Vue sur la mer</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA MAISON ============ -->
+    <section id="maison" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-36">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+        <div class="lg:col-span-5">
+          <p class="eyebrow reveal">01 &mdash; La Maison</p>
+          <h2 class="title reveal mt-5" style="--delay: 80ms">Une table intime,<br />une cuisine <em>sincère.</em></h2>
+          <div class="space-y-5 text-muted leading-relaxed mt-8 max-w-md reveal" style="--delay: 160ms">
+            <p>Velora est née d'une conviction simple : un grand repas commence par de grands produits. Pêche de petits bateaux, légumes cueillis le matin, beurres et fromages fermiers.</p>
+            <p>La carte suit les arrivages. Chaque assiette raconte un lieu, une saison, un producteur.</p>
+          </div>
+          <dl class="grid grid-cols-3 gap-6 mt-12 max-w-md border-t border-white/10 pt-8">
+            <div class="reveal flex flex-col-reverse" style="--delay: 0ms"><dt class="text-muted text-[11px] mt-1 uppercase tracking-widest">Couverts</dt><dd class="font-display text-5xl text-accent font-light" data-count="20">20</dd></div>
+            <div class="reveal flex flex-col-reverse" style="--delay: 90ms"><dt class="text-muted text-[11px] mt-1 uppercase tracking-widest">Producteurs</dt><dd class="font-display text-5xl text-accent font-light" data-count="15">15</dd></div>
+            <div class="reveal flex flex-col-reverse" style="--delay: 180ms"><dt class="text-muted text-[11px] mt-1 uppercase tracking-widest">Vins</dt><dd class="font-display text-5xl text-accent font-light" data-count="350">350</dd></div>
+          </dl>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 relative">
+          <div class="img-reveal rounded-2xl">
+            <img src="assets/img/salle.webp" width="1400" height="934" loading="lazy" alt="La salle du restaurant, tables nappées de blanc face aux baies vitrées" class="w-full aspect-[4/5] object-cover" />
+          </div>
+          <div class="img-reveal hidden sm:block absolute -bottom-12 -left-12 w-52 rounded-2xl border-[6px] border-surface" style="transition-delay: 250ms">
+            <img src="assets/img/assiette.webp" width="1100" height="1650" loading="lazy" alt="Assiette signature : poisson, légumes croquants et jus réduit" class="w-full aspect-[3/4] object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CITATION ============ -->
+    <section class="grain relative py-32 sm:py-48 overflow-hidden" aria-label="Le mot du chef">
+      <img src="assets/img/terrasse.webp" width="1600" height="1200" loading="lazy" alt="" class="parallax absolute inset-0 w-full h-[120%] -top-[10%] object-cover" />
+      <div class="absolute inset-0 bg-black/65"></div>
+      <figure class="relative z-10 max-w-4xl mx-auto px-5 text-center">
+        <blockquote class="reveal font-display font-light text-[2rem] sm:text-5xl lg:text-[3.6rem] leading-[1.12]">
+          « Chaque assiette a son histoire. Nous la racontons avec émotion, nous la servons avec exigence. »
+        </blockquote>
+        <figcaption class="reveal mt-10 eyebrow" style="--delay: 150ms">Julien Marceau, chef</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ MENUS (onglets) ============ -->
+    <section id="menus" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-36">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-7">
+            <p class="eyebrow reveal">02 &mdash; Les Menus</p>
+            <h2 class="title reveal mt-5" style="--delay: 80ms">Trois voyages, <em>une exigence.</em></h2>
+          </div>
+          <p class="lg:col-span-4 lg:col-start-9 text-muted leading-relaxed reveal" style="--delay: 160ms">Servis à l'ensemble de la table. Allergies et régimes particuliers pris en compte sur simple demande.</p>
+        </div>
+
+        <div class="mt-14 reveal" style="--delay: 120ms">
+          <div class="flex gap-8 sm:gap-12 border-b border-white/10" role="tablist" aria-label="Choisir un menu">
+            <button class="tab" role="tab" id="tab-escale" aria-controls="panel-escale" aria-selected="true">Escale</button>
+            <button class="tab" role="tab" id="tab-maree" aria-controls="panel-maree" aria-selected="false" tabindex="-1">Marée</button>
+            <button class="tab" role="tab" id="tab-horizon" aria-controls="panel-horizon" aria-selected="false" tabindex="-1">Horizon</button>
+          </div>
+
+          <div class="tab-panel grid md:grid-cols-12 gap-10 pt-10" role="tabpanel" id="panel-escale" aria-labelledby="tab-escale">
+            <div class="md:col-span-7">
+              <div class="flex items-baseline justify-between gap-4">
+                <p class="text-muted text-sm">Déjeuner &middot; 4 temps &middot; du mardi au vendredi</p>
+                <p class="font-display text-4xl text-accent font-light whitespace-nowrap">65 €</p>
+              </div>
+              <ol class="mt-8 divide-y divide-white/10 border-y border-white/10">
+                <li class="flex gap-6 py-5"><span class="text-accent text-xs pt-1.5 tracking-widest">I</span><span><span class="block font-display text-2xl">Huître creuse</span><span class="text-muted text-sm">pomme verte, caviar d'Aquitaine</span></span></li>
+                <li class="flex gap-6 py-5"><span class="text-accent text-xs pt-1.5 tracking-widest">II</span><span><span class="block font-display text-2xl">Lieu jaune de ligne</span><span class="text-muted text-sm">beurre blanc au cidre, poireau fondant</span></span></li>
+                <li class="flex gap-6 py-5"><span class="text-accent text-xs pt-1.5 tracking-widest">III</span><span><span class="block font-display text-2xl">Pigeon rôti</span><span class="text-muted text-sm">betterave, jus corsé</span></span></li>
+                <li class="flex gap-6 py-5"><span class="text-accent text-xs pt-1.5 tracking-widest">IV</span><span><span class="block font-display text-2xl">Soufflé chaud</span><span class="text-muted text-sm">sarrasin, glace caramel beurre salé</span></span></li>
+              </ol>
+            </div>
+            <div class="md:col-span-5 rounded-2xl overflow-hidden">
+              <img src="assets/img/assiette.webp" width="1100" height="1650" loading="lazy" alt="Lieu jaune et légumes de saison" class="w-full h-full max-h-[520px] object-cover" />
+            </div>
+          </div>
+
+          <div class="tab-panel grid md:grid-cols-12 gap-10 pt-10" role="tabpanel" id="panel-maree" aria-labelledby="tab-maree" hidden>
+            <div class="md:col-span-7">
+              <div class="flex items-baseline justify-between gap-4">
+                <p class="text-muted text-sm">Signature &middot; 6 temps &middot; midi et soir</p>
+                <p class="font-display text-4xl text-accent font-light whitespace-nowrap">125 €</p>
+              </div>
+              <ol class="mt-8 divide-y divide-white/10 border-y border-white/10">
+                <li class="flex gap-6 py-4"><span class="text-accent text-xs pt-1.5 tracking-widest">I</span><span><span class="block font-display text-2xl">Saint-Jacques crues</span><span class="text-muted text-sm">agrumes, algues de la baie</span></span></li>
+                <li class="flex gap-6 py-4"><span class="text-accent text-xs pt-1.5 tracking-widest">II</span><span><span class="block font-display text-2xl">Homard bleu</span><span class="text-muted text-sm">bisque légère au corail</span></span></li>
+                <li class="flex gap-6 py-4"><span class="text-accent text-xs pt-1.5 tracking-widest">III</span><span><span class="block font-display text-2xl">Turbot sauvage</span><span class="text-muted text-sm">poireaux brûlés, beurre noisette</span></span></li>
+                <li class="flex gap-6 py-4"><span class="text-accent text-xs pt-1.5 tracking-widest">IV</span><span><span class="block font-display text-2xl">Ris de veau</span><span class="text-muted text-sm">morilles, vin jaune</span></span></li>
+                <li class="flex gap-6 py-4"><span class="text-accent text-xs pt-1.5 tracking-widest">V</span><span><span class="block font-display text-2xl">Fromages affinés</span><span class="text-muted text-sm">de nos fermes partenaires</span></span></li>
+                <li class="flex gap-6 py-4"><span class="text-accent text-xs pt-1.5 tracking-widest">VI</span><span><span class="block font-display text-2xl">Framboise</span><span class="text-muted text-sm">vanille, fleur de sel</span></span></li>
+              </ol>
+            </div>
+            <div class="md:col-span-5 rounded-2xl overflow-hidden">
+              <img src="assets/img/dessert.webp" width="1100" height="1375" loading="lazy" alt="Entremets à la framboise" class="w-full h-full max-h-[600px] object-cover" />
+            </div>
+          </div>
+
+          <div class="tab-panel grid md:grid-cols-12 gap-10 pt-10" role="tabpanel" id="panel-horizon" aria-labelledby="tab-horizon" hidden>
+            <div class="md:col-span-7">
+              <div class="flex items-baseline justify-between gap-4">
+                <p class="text-muted text-sm">Carte blanche &middot; 8 temps &middot; le soir</p>
+                <p class="font-display text-4xl text-accent font-light whitespace-nowrap">165 €</p>
+              </div>
+              <p class="mt-8 font-display text-3xl font-light leading-snug">Pas de carte. Le chef compose le menu chaque matin, selon ce que la mer et les jardins ont offert.</p>
+              <p class="mt-6 text-muted leading-relaxed max-w-lg">Huit temps servis en surprise, pour toute la table. Le soir uniquement, sur réservation 48 heures à l'avance.</p>
+            </div>
+            <div class="md:col-span-5 rounded-2xl overflow-hidden">
+              <img src="assets/img/cuisine.webp" width="1100" height="1650" loading="lazy" alt="Préparation en cuisine" class="w-full h-full max-h-[520px] object-cover" />
+            </div>
           </div>
         </div>
 
-        <div class="hidden sm:flex flex-col items-end gap-2 self-end">
-          <span class="pill text-xs sm:text-sm px-4 py-2">Menus dégustation</span>
-          <span class="pill text-xs sm:text-sm px-4 py-2">Accords mets &amp; vins</span>
-          <span class="pill text-xs sm:text-sm px-4 py-2">Vue sur la mer</span>
+        <p class="reveal mt-12 text-muted text-sm">Accord mets &amp; vins par notre sommelier : <span class="text-accent">à partir de 55 €</span></p>
+      </div>
+    </section>
+
+    <!-- ============ CHEF ============ -->
+    <section id="chef" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-36 bg-raised border-y border-white/5">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+        <div class="lg:col-span-5 order-2 lg:order-1 img-reveal rounded-2xl">
+          <img src="assets/img/chef.webp" width="1100" height="1693" loading="lazy" alt="Le chef Julien Marceau dresse une assiette sous les lampes de cuisine" class="w-full aspect-[4/5] object-cover" />
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LA MAISON ============ -->
-  <section id="maison" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-      <div class="reveal">
-        <p class="eyebrow">La Maison</p>
-        <h2 class="title">Une table intime,<br />une cuisine sincère.</h2>
-        <div class="space-y-5 text-white/70 leading-relaxed mt-8 max-w-lg">
-          <p>Velora est née d'une conviction simple : un grand repas se construit avec de grands produits. Pêche de petits bateaux, légumes cueillis le matin, beurres et fromages fermiers.</p>
-          <p>La carte change au fil des arrivages. Chaque assiette raconte un lieu, une saison, un producteur.</p>
-        </div>
-        <div class="grid grid-cols-3 gap-6 mt-12 max-w-md">
-          <div><p class="font-askan text-4xl text-gold">20</p><p class="text-white/50 text-xs mt-1 uppercase tracking-widest">Couverts</p></div>
-          <div><p class="font-askan text-4xl text-gold">15</p><p class="text-white/50 text-xs mt-1 uppercase tracking-widest">Producteurs</p></div>
-          <div><p class="font-askan text-4xl text-gold">350</p><p class="text-white/50 text-xs mt-1 uppercase tracking-widest">Références vins</p></div>
-        </div>
-      </div>
-      <div class="reveal relative">
-        <img src="assets/img/salle.jpg" alt="Salle du restaurant, tables nappées de blanc" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-2xl" />
-        <img src="assets/img/assiette.jpg" alt="Assiette signature de poisson et légumes" loading="lazy" class="hidden sm:block absolute -bottom-10 -left-10 w-48 aspect-[3/4] object-cover rounded-2xl border-4 border-ink" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CITATION ============ -->
-  <section class="relative py-28 sm:py-40 overflow-hidden">
-    <img src="assets/img/terrasse.jpg" alt="Terrasse face à la mer" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-black/65"></div>
-    <blockquote class="reveal relative z-10 max-w-4xl mx-auto px-5 text-center">
-      <p class="font-askan text-3xl sm:text-5xl leading-tight">« Chaque assiette a son histoire. Nous la racontons avec émotion, nous la servons avec exigence. »</p>
-      <footer class="mt-8 text-gold text-xs tracking-[0.35em] uppercase">Le Chef</footer>
-    </blockquote>
-  </section>
-
-  <!-- ============ MENUS ============ -->
-  <section id="menus" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32">
-    <div class="max-w-6xl mx-auto">
-      <div class="reveal text-center max-w-2xl mx-auto">
-        <p class="eyebrow">Les Menus</p>
-        <h2 class="title">Trois voyages,<br />une même exigence.</h2>
-        <p class="text-white/60 mt-6 leading-relaxed">Menus servis à l'ensemble de la table. Allergies et régimes particuliers pris en compte sur demande lors de la réservation.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6 mt-16">
-        <article class="reveal card">
-          <p class="eyebrow !mb-3">Déjeuner</p>
-          <h3 class="font-askan text-3xl">Escale</h3>
-          <p class="text-white/50 text-sm mt-1">4 temps &middot; du mardi au vendredi midi</p>
-          <ul class="dish-list">
-            <li>Huître creuse, pomme verte &amp; caviar d'Aquitaine</li>
-            <li>Lieu jaune de ligne, beurre blanc au cidre</li>
-            <li>Pigeon rôti, betterave &amp; jus corsé</li>
-            <li>Soufflé chaud au sarrasin</li>
+        <div class="lg:col-span-6 lg:col-start-7 order-1 lg:order-2">
+          <p class="eyebrow reveal">03 &mdash; Le Chef</p>
+          <h2 class="title reveal mt-5" style="--delay: 80ms">Julien <em>Marceau</em></h2>
+          <div class="space-y-5 text-muted leading-relaxed mt-8 max-w-lg reveal" style="--delay: 160ms">
+            <p>Formé dans de grandes maisons parisiennes, puis au Japon, Julien revient sur la côte avec une idée fixe : laisser le produit parler.</p>
+            <p>Sa cuisine est précise, épurée, iodée. Des gestes justes, des cuissons maîtrisées, et toujours une part d'émotion.</p>
+          </div>
+          <ul class="flex flex-wrap gap-2 mt-10 reveal" style="--delay: 240ms">
+            <li class="pill text-sm px-4 py-2">Cuisine d'auteur</li>
+            <li class="pill text-sm px-4 py-2">Produits de la marée</li>
+            <li class="pill text-sm px-4 py-2">Circuit court</li>
           </ul>
-          <p class="price">65 €</p>
-        </article>
-
-        <article class="reveal card border-gold/40 bg-white/[0.04]">
-          <p class="eyebrow !mb-3">Signature</p>
-          <h3 class="font-askan text-3xl">Marée</h3>
-          <p class="text-white/50 text-sm mt-1">6 temps &middot; midi et soir</p>
-          <ul class="dish-list">
-            <li>Saint-Jacques crues, agrumes &amp; algues</li>
-            <li>Homard bleu, bisque légère au corail</li>
-            <li>Turbot sauvage, poireaux brûlés</li>
-            <li>Ris de veau, morilles &amp; vin jaune</li>
-            <li>Fromages affinés de nos fermes</li>
-            <li>Framboise, vanille &amp; fleur de sel</li>
-          </ul>
-          <p class="price">125 €</p>
-        </article>
-
-        <article class="reveal card">
-          <p class="eyebrow !mb-3">Carte blanche</p>
-          <h3 class="font-askan text-3xl">Horizon</h3>
-          <p class="text-white/50 text-sm mt-1">8 temps &middot; le soir uniquement</p>
-          <ul class="dish-list">
-            <li>Le menu du jour, au gré des arrivages</li>
-            <li>Composé par le chef chaque matin</li>
-            <li>Servi en surprise, sans carte</li>
-            <li>Pour toute la table</li>
-          </ul>
-          <p class="price">165 €</p>
-        </article>
-      </div>
-
-      <p class="reveal text-center text-white/50 text-sm mt-10">Accord mets &amp; vins par notre sommelier : <span class="text-gold">à partir de 55 €</span></p>
-    </div>
-  </section>
-
-  <!-- ============ CHEF ============ -->
-  <section id="chef" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32 bg-white/[0.02] border-y border-white/5">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-      <div class="reveal order-2 lg:order-1">
-        <img src="assets/img/chef.jpg" alt="Le chef dressant une assiette en cuisine" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-2xl" />
-      </div>
-      <div class="reveal order-1 lg:order-2">
-        <p class="eyebrow">Le Chef</p>
-        <h2 class="title">Julien Marceau</h2>
-        <div class="space-y-5 text-white/70 leading-relaxed mt-8 max-w-lg">
-          <p>Formé dans les grandes maisons parisiennes, puis au Japon, Julien revient sur la côte avec une idée fixe : laisser le produit parler.</p>
-          <p>Sa cuisine est précise, épurée, iodée. Des gestes justes, des cuissons maîtrisées, et toujours une part d'émotion.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 mt-10">
-          <span class="pill text-sm px-4 py-2">Cuisine d'auteur</span>
-          <span class="pill text-sm px-4 py-2">Produits de la marée</span>
-          <span class="pill text-sm px-4 py-2">Circuit court</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ GALERIE ============ -->
-  <section id="galerie" class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32">
-    <div class="max-w-6xl mx-auto">
-      <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-        <div>
-          <p class="eyebrow">Galerie</p>
-          <h2 class="title">Instants choisis.</h2>
+    <!-- ============ GALERIE (défilement horizontal) ============ -->
+    <section id="galerie" class="hscroll relative" aria-label="Galerie photos">
+      <div class="hscroll-sticky sticky top-0 h-[100svh] flex flex-col justify-center overflow-hidden py-24 lg:pt-28 lg:pb-10">
+        <div class="px-5 sm:px-10 lg:px-12 flex items-end justify-between gap-6 mb-10 lg:mb-14">
+          <div>
+            <p class="eyebrow reveal">04 &mdash; Galerie</p>
+            <h2 class="title reveal mt-5" style="--delay: 80ms">Instants <em>choisis.</em></h2>
+          </div>
+          <div class="hidden lg:block w-48 h-px bg-white/10" aria-hidden="true"><div class="progress-bar h-px bg-accent"></div></div>
         </div>
-        <p class="text-white/50 max-w-sm text-sm leading-relaxed">La salle, la cuisine, les assiettes. Un aperçu de ce qui vous attend.</p>
+        <div class="hscroll-track flex gap-4 sm:gap-6 px-5 sm:px-10 lg:px-12">
+          <figure class="shrink-0 w-[78vw] sm:w-[46vw] lg:w-[30vw]">
+            <img src="assets/img/assiette.webp" width="1100" height="1650" loading="lazy" alt="Lieu jaune, légumes croquants et jus réduit" class="w-full h-[52vh] lg:h-[50vh] object-cover rounded-2xl" />
+            <figcaption class="mt-3 text-muted text-sm">L'assiette signature</figcaption>
+          </figure>
+          <figure class="shrink-0 w-[86vw] sm:w-[60vw] lg:w-[44vw]">
+            <img src="assets/img/salle.webp" width="1400" height="934" loading="lazy" alt="La salle face aux baies vitrées" class="w-full h-[52vh] lg:h-[50vh] object-cover rounded-2xl" />
+            <figcaption class="mt-3 text-muted text-sm">La salle, vingt couverts</figcaption>
+          </figure>
+          <figure class="shrink-0 w-[78vw] sm:w-[46vw] lg:w-[30vw]">
+            <img src="assets/img/dessert.webp" width="1100" height="1375" loading="lazy" alt="Entremets à la framboise" class="w-full h-[52vh] lg:h-[50vh] object-cover rounded-2xl" />
+            <figcaption class="mt-3 text-muted text-sm">Framboise, vanille &amp; fleur de sel</figcaption>
+          </figure>
+          <figure class="shrink-0 w-[86vw] sm:w-[60vw] lg:w-[40vw]">
+            <img src="assets/img/bar.webp" width="1100" height="735" loading="lazy" alt="Cocktail servi au bar" class="w-full h-[52vh] lg:h-[50vh] object-cover rounded-2xl" />
+            <figcaption class="mt-3 text-muted text-sm">Le bar, avant le dîner</figcaption>
+          </figure>
+          <figure class="shrink-0 w-[78vw] sm:w-[46vw] lg:w-[30vw]">
+            <img src="assets/img/cuisine.webp" width="1100" height="1650" loading="lazy" alt="Préparation des herbes en cuisine" class="w-full h-[52vh] lg:h-[50vh] object-cover rounded-2xl" />
+            <figcaption class="mt-3 text-muted text-sm">En cuisine, chaque matin</figcaption>
+          </figure>
+          <figure class="shrink-0 w-[86vw] sm:w-[60vw] lg:w-[44vw]">
+            <img src="assets/img/terrasse.webp" width="1600" height="1200" loading="lazy" alt="La terrasse face à la mer" class="w-full h-[52vh] lg:h-[50vh] object-cover rounded-2xl" />
+            <figcaption class="mt-3 text-muted text-sm">La terrasse, l'été</figcaption>
+          </figure>
+        </div>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 grid-flow-dense auto-rows-[160px] sm:auto-rows-[220px] gap-3 sm:gap-4">
-        <img src="assets/img/assiette.jpg" alt="Assiette de poisson" loading="lazy" class="gal md:row-span-2" />
-        <img src="assets/img/salle.jpg" alt="La salle" loading="lazy" class="gal col-span-2" />
-        <img src="assets/img/dessert.jpg" alt="Dessert aux framboises" loading="lazy" class="gal md:row-span-2" />
-        <img src="assets/img/bar.jpg" alt="Service au bar" loading="lazy" class="gal" />
-        <img src="assets/img/cuisine.jpg" alt="Préparation en cuisine" loading="lazy" class="gal" />
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ AVIS ============ -->
-  <section class="px-5 sm:px-10 lg:px-12 pb-24 sm:pb-32">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
-      <figure class="reveal card">
-        <p class="text-gold tracking-widest">★★★★★</p>
-        <blockquote class="font-askan text-xl leading-snug mt-4">« Un moment hors du temps. Le service est d'une élégance rare. »</blockquote>
-        <figcaption class="text-white/50 text-sm mt-6">Claire &middot; anniversaire de mariage</figcaption>
-      </figure>
-      <figure class="reveal card">
-        <p class="text-gold tracking-widest">★★★★★</p>
-        <blockquote class="font-askan text-xl leading-snug mt-4">« Le homard et l'accord vins : une vraie émotion. On reviendra. »</blockquote>
-        <figcaption class="text-white/50 text-sm mt-6">Thomas &middot; dîner d'affaires</figcaption>
-      </figure>
-      <figure class="reveal card">
-        <p class="text-gold tracking-widest">★★★★★</p>
-        <blockquote class="font-askan text-xl leading-snug mt-4">« Une vue superbe, une cuisine fine et généreuse. Parfait. »</blockquote>
-        <figcaption class="text-white/50 text-sm mt-6">Sophie &middot; week-end en amoureux</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ RÉSERVATION ============ -->
-  <section id="reserver" class="relative px-5 sm:px-10 lg:px-12 py-24 sm:py-32 overflow-hidden">
-    <img src="assets/img/facade.jpg" alt="La façade du restaurant le soir" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-black/65"></div>
-    <div class="relative z-10 max-w-3xl mx-auto">
-      <div class="reveal text-center">
-        <p class="eyebrow">Réservation</p>
-        <h2 class="title">Réservez votre table.</h2>
-        <p class="text-white/70 mt-6">Confirmation par email sous 24 h. Pour un groupe ou une privatisation, appelez-nous.</p>
+    <!-- ============ AVIS ============ -->
+    <section class="px-5 sm:px-10 lg:px-12 py-24 sm:py-32" aria-label="Avis de nos convives">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-6">
+        <figure class="lg:col-span-7 reveal rounded-2xl border border-white/10 p-8 sm:p-12 flex flex-col justify-between">
+          <p class="text-accent tracking-[0.3em] text-sm" aria-label="5 étoiles sur 5">★★★★★</p>
+          <blockquote class="font-display font-light text-3xl sm:text-4xl leading-snug mt-6">« Un moment hors du temps. Le homard, l'accord des vins, la vue au coucher du soleil : tout était juste. »</blockquote>
+          <figcaption class="text-muted text-sm mt-8">Claire &middot; anniversaire de mariage</figcaption>
+        </figure>
+        <div class="lg:col-span-5 grid gap-6">
+          <figure class="reveal rounded-2xl border border-white/10 p-8" style="--delay: 100ms">
+            <p class="text-accent tracking-[0.3em] text-sm" aria-label="5 étoiles sur 5">★★★★★</p>
+            <blockquote class="font-display text-2xl leading-snug mt-4">« Un service d'une élégance rare, sans jamais être guindé. »</blockquote>
+            <figcaption class="text-muted text-sm mt-5">Thomas &middot; dîner d'affaires</figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl border border-white/10 p-8" style="--delay: 200ms">
+            <p class="text-accent tracking-[0.3em] text-sm" aria-label="5 étoiles sur 5">★★★★★</p>
+            <blockquote class="font-display text-2xl leading-snug mt-4">« Une cuisine fine et généreuse. Nous reviendrons. »</blockquote>
+            <figcaption class="text-muted text-sm mt-5">Sophie &middot; week-end en amoureux</figcaption>
+          </figure>
+        </div>
       </div>
+    </section>
 
-      <form id="booking-form" class="reveal mt-12 bg-black/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-10 grid sm:grid-cols-2 gap-4">
-        <label class="field"><span>Date</span><input type="date" required name="date" /></label>
-        <label class="field"><span>Heure</span>
-          <select required name="heure">
-            <option value="">Choisir</option>
-            <option>12:00</option><option>12:30</option><option>13:00</option>
-            <option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option>
-          </select>
-        </label>
-        <label class="field"><span>Couverts</span>
-          <select required name="couverts">
-            <option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option>
-          </select>
-        </label>
-        <label class="field"><span>Menu souhaité</span>
-          <select name="menu">
-            <option>Je choisirai sur place</option><option>Escale</option><option>Marée</option><option>Horizon</option>
-          </select>
-        </label>
-        <label class="field"><span>Nom</span><input type="text" required name="nom" placeholder="Votre nom" /></label>
-        <label class="field"><span>Email</span><input type="email" required name="email" placeholder="vous@exemple.fr" /></label>
-        <label class="field sm:col-span-2"><span>Message (allergies, occasion…)</span><textarea name="message" rows="3" placeholder="Une précision pour l'équipe ?"></textarea></label>
-        <button type="submit" class="sm:col-span-2 mt-2 bg-white text-gray-900 font-medium text-sm px-6 py-4 rounded-full hover:bg-gold hover:text-white transition">
-          Demander une réservation
-        </button>
-      </form>
-    </div>
-  </section>
+    <!-- ============ RÉSERVATION ============ -->
+    <section id="reserver" class="grain relative px-5 sm:px-10 lg:px-12 py-24 sm:py-36 overflow-hidden">
+      <img src="assets/img/facade.webp" width="1800" height="1200" loading="lazy" alt="" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-black/70"></div>
+      <div class="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <p class="eyebrow reveal">Réservation</p>
+          <h2 class="title reveal mt-5" style="--delay: 80ms">Votre table <em>vous attend.</em></h2>
+          <p class="text-ink/75 mt-6 leading-relaxed max-w-sm reveal" style="--delay: 160ms">Confirmation par e-mail sous 24 heures. Pour un groupe ou une privatisation, appelez-nous directement.</p>
+          <a href="tel:+33299000000" class="reveal inline-block mt-8 font-display text-3xl link-line" style="--delay: 220ms">02 99 00 00 00</a>
+        </div>
 
-  <!-- ============ INFOS ============ -->
-  <section id="infos" class="px-5 sm:px-10 lg:px-12 py-20">
-    <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-10 text-sm">
-      <div>
-        <p class="eyebrow">Adresse</p>
-        <p class="text-white/70 leading-relaxed">12 quai des Corsaires<br />35400 Saint-Malo</p>
+        <form id="booking-form" class="lg:col-span-7 reveal glass bg-black/40 backdrop-blur-xl rounded-2xl p-6 sm:p-10 grid sm:grid-cols-2 gap-5" style="--delay: 120ms" novalidate>
+          <label class="field"><span>Date</span><input type="date" required name="date" /></label>
+          <label class="field"><span>Heure</span>
+            <select required name="heure">
+              <option value="">Choisir</option>
+              <option>12:00</option><option>12:30</option><option>13:00</option>
+              <option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option>
+            </select>
+          </label>
+          <label class="field"><span>Couverts</span>
+            <select required name="couverts">
+              <option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+          </label>
+          <label class="field"><span>Menu souhaité</span>
+            <select name="menu">
+              <option>Je choisirai sur place</option><option>Escale</option><option>Marée</option><option>Horizon</option>
+            </select>
+          </label>
+          <label class="field"><span>Nom</span><input type="text" required name="nom" maxlength="100" autocomplete="name" placeholder="Votre nom" /></label>
+          <label class="field"><span>E-mail</span><input type="email" required name="email" maxlength="150" autocomplete="email" placeholder="vous@exemple.fr" /></label>
+          <label class="field sm:col-span-2"><span>Message (allergies, occasion…)</span><textarea name="message" rows="3" maxlength="1000" placeholder="Une précision pour l'équipe ?"></textarea></label>
+          <!-- Honeypot anti-spam : invisible pour les humains -->
+          <div class="hidden" aria-hidden="true"><label>Ne pas remplir <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+          <p class="sm:col-span-2 text-xs text-muted leading-relaxed">Vos données servent uniquement à traiter votre réservation. <a href="/confidentialite" class="underline underline-offset-4 hover:text-ink">Politique de confidentialité</a>.</p>
+          <button type="submit" class="btn btn-primary sm:col-span-2 py-4">Demander une réservation <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          <p id="form-success" class="form-success sm:col-span-2 text-sm text-accent-soft" role="status" aria-live="polite"></p>
+        </form>
       </div>
-      <div>
-        <p class="eyebrow">Horaires</p>
-        <p class="text-white/70 leading-relaxed">Mardi au samedi<br />12 h – 13 h 30 &middot; 19 h 30 – 21 h 30<br />Fermé dimanche et lundi</p>
-      </div>
-      <div>
-        <p class="eyebrow">Contact</p>
-        <p class="text-white/70 leading-relaxed">02 99 00 00 00<br />bonjour@velora-restaurant.fr</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="px-5 sm:px-10 lg:px-12 py-8 border-t border-white/10">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-white/40 text-xs">
+    <!-- ============ INFOS ============ -->
+    <section id="infos" class="px-5 sm:px-10 lg:px-12 py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto">
+        <p class="eyebrow reveal">05 &mdash; Nous trouver</p>
+        <div class="grid sm:grid-cols-3 gap-10 mt-10 border-t border-white/10 pt-10">
+          <div class="reveal">
+            <h3 class="font-display text-2xl">Adresse</h3>
+            <p class="text-muted leading-relaxed mt-3">12 quai des Corsaires<br />35400 Saint-Malo</p>
+            <a href="https://www.openstreetmap.org/search?query=Saint-Malo%20intra-muros" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm text-accent link-line">Itinéraire <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="reveal" style="--delay: 90ms">
+            <h3 class="font-display text-2xl">Horaires</h3>
+            <p class="text-muted leading-relaxed mt-3">Du mardi au samedi<br />12 h – 13 h 30 &middot; 19 h 30 – 21 h 30<br />Fermé dimanche et lundi</p>
+          </div>
+          <div class="reveal" style="--delay: 180ms">
+            <h3 class="font-display text-2xl">Contact</h3>
+            <p class="text-muted leading-relaxed mt-3"><a href="tel:+33299000000" class="link-line hover:text-ink">02 99 00 00 00</a><br /><a href="mailto:bonjour@velora-restaurant.fr" class="link-line hover:text-ink">bonjour@velora-restaurant.fr</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="px-5 sm:px-10 lg:px-12 pt-10 pb-28 sm:pb-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-muted text-xs">
       <div class="flex items-center gap-3">
-        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" class="w-9 h-9">
-  <circle cx="50" cy="50" r="47" stroke="#c9a96e" stroke-width="1.4"/>
-  <circle cx="50" cy="50" r="42.5" stroke="#c9a96e" stroke-width="0.6" opacity="0.6"/>
-  <path d="M50 14.5 L52.2 20 L50 25.5 L47.8 20 Z" fill="#c9a96e"/>
-  <path d="M30.5 31 H39.5 L52.6 67.6 L50 74 Z" fill="#c9a96e"/>
-  <path d="M69.6 31 L50 74" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M26.5 31 H43.5 M63.5 31 H75" stroke="#c9a96e" stroke-width="1.3" stroke-linecap="round"/>
-</svg>
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" class="w-10 h-10">
+          <circle cx="50" cy="50" r="47" stroke="#c9a96e" stroke-width="1.4" />
+          <circle cx="50" cy="50" r="42.5" stroke="#c9a96e" stroke-width="0.6" opacity="0.6" />
+          <path d="M50 14.5 L52.2 20 L50 25.5 L47.8 20 Z" fill="#c9a96e" />
+          <path d="M30.5 31 H39.5 L52.6 67.6 L50 74 Z" fill="#c9a96e" />
+          <path d="M69.6 31 L50 74" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M26.5 31 H43.5 M63.5 31 H75" stroke="#c9a96e" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
         <div class="leading-tight">
-          <p class="font-askan text-lg text-white tracking-[0.32em]">VELORA</p>
-          <p class="text-gold text-[9px] tracking-[0.3em] uppercase">Restaurant gastronomique</p>
+          <p class="font-display text-lg text-ink tracking-[0.32em]">VELORA</p>
+          <p class="text-accent text-[9px] tracking-[0.3em] uppercase">Restaurant gastronomique</p>
         </div>
       </div>
-      <p>Site de démonstration &middot; Photos Unsplash</p>
-      <div class="flex gap-5">
-        <a href="#" class="hover:text-gold transition">Instagram</a>
-        <a href="#" class="hover:text-gold transition">Facebook</a>
-      </div>
+      <p>© <span data-year>2026</span> Velora &middot; Site de démonstration, contenu fictif</p>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Liens légaux">
+        <a href="/mentions-legales" class="link-line hover:text-ink">Mentions légales</a>
+        <a href="/confidentialite" class="link-line hover:text-ink">Confidentialité</a>
+        <a href="https://www.agencenovara.fr" target="_blank" rel="noopener noreferrer" class="link-line hover:text-ink">Site réalisé par Novara</a>
+      </nav>
     </div>
   </footer>
 
-  <script>
-    // Menu
-    const toggle = document.getElementById('menu-toggle');
-    const panel = document.getElementById('menu-panel');
-    const iconMenu = document.getElementById('icon-menu');
-    const iconClose = document.getElementById('icon-close');
-    function setMenu(open) {
-      panel.classList.toggle('hidden', !open);
-      iconMenu.classList.toggle('hidden', open);
-      iconClose.classList.toggle('hidden', !open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    }
-    toggle.addEventListener('click', () => setMenu(panel.classList.contains('hidden')));
-    document.querySelectorAll('.menu-link').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  <!-- Barre de réservation mobile -->
+  <div id="mobile-bar" class="mobile-bar sm:hidden fixed inset-x-3 bottom-3 z-40 glass bg-black/70 backdrop-blur-xl rounded-full p-1.5 flex gap-1.5">
+    <a href="tel:+33299000000" class="btn flex-1 text-ink">Appeler</a>
+    <a href="#reserver" class="btn btn-primary flex-[1.6]">Réserver une table</a>
+  </div>
 
-    // Formulaires (démo)
-    document.getElementById('hero-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('Merci ! Nos prochains menus de saison seront envoyés à : ' + document.getElementById('hero-email').value);
-      e.target.reset();
-    });
-    document.getElementById('booking-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(e.target));
-      alert(`Merci ${d.nom} ! Votre demande pour ${d.couverts} personne(s), le ${d.date} à ${d.heure}, a bien été envoyée. Confirmation par email sous 24 h.`);
-      e.target.reset();
-    });
-
-    // Apparition au scroll
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  </script>
+  <script src="main.js" defer></script>
 </body>
 </html>
